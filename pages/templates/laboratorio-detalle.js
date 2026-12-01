@@ -99,40 +99,7 @@ export function renderLaboratorioDetallePage({
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              primary: "#9d2320",
-              "background-light": "#faf9f7",
-              "background-dark": "#101a23",
-              ink: "#19242d",
-              soft: "#606a71",
-            },
-            fontFamily: {
-              display: ["Manrope", "sans-serif"],
-            },
-            boxShadow: {
-              soft: "0 10px 30px rgba(80, 20, 20, 0.08)",
-              card: "0 14px 38px rgba(60, 10, 10, 0.10)",
-              glow: "0 18px 45px rgba(199, 5, 5, 0.14)",
-            },
-            borderRadius: {
-              DEFAULT: "0.25rem",
-              lg: "0.5rem",
-              xl: "0.75rem",
-              "2xl": "1rem",
-              "3xl": "1.5rem",
-              full: "9999px",
-            },
-          },
-        },
-      };
-    </script>
+    <link rel="preload" as="style" href="/assets/catalogo.css" />
 
     <style>
       html {
@@ -149,6 +116,7 @@ export function renderLaboratorioDetallePage({
   </head>
 
   <body class="bg-background-light dark:bg-background-dark text-ink dark:text-[#f4e6e6] font-display overflow-x-hidden">
+    <link rel="stylesheet" href="/assets/catalogo.css" />
     ${Header('laboratorio')}
 
     <section id="top" class="relative overflow-hidden">

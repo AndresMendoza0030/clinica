@@ -2,8 +2,12 @@ import { Sedes } from '../components/sedes.js';
 import { HomeCarousel, homeCarouselCover, homeCarouselPreload } from '../components/home-carousel.js';
 import { HomeTechHeader, HomeTechFooter, HomeTechStyle } from "../components/home-tech-style.js";
 
-const IMG = "https://lwjusnpkibgoxkcvrvww.supabase.co/storage/v1/object/public/ClinicaIMG/";
-const LAB_IMAGE = "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1400&q=82";
+// Keep the 1536px originals available for wide and high-density displays.
+function serviceImage(name, alt = '', feature = false) {
+  const base = '/assets/visuals/' + name;
+  const sizes = feature ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 54vw, 36vw';
+  return `<img class="vm-media" src="${base}.webp" srcset="${base}-720.webp 720w, ${base}.webp 1536w" sizes="${sizes}" width="1536" height="1024" alt="${alt}" loading="lazy" decoding="async" />`;
+}
 
 export function renderHomePage() {
   return `<!DOCTYPE html>
@@ -20,11 +24,9 @@ export function renderHomePage() {
   <meta property="og:description" content="Tecnología diagnóstica y atención cercana en San Miguel desde 2006." />
   <meta property="og:image" content="${homeCarouselCover}" />
   <link rel="icon" type="image/webp" href="/assets/visuals/favicon.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://lwjusnpkibgoxkcvrvww.supabase.co" />
   ${homeCarouselPreload}
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/v23/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/v23/clinic-fonts.css">
   ${HomeTechStyle()}
 </head>
 <body class="th-body">
@@ -55,32 +57,32 @@ export function renderHomePage() {
 
     <nav class="th-modality-strip" aria-label="Nuestros servicios">
       <a class="th-modality" href="/estudios-rm.html" data-visual-motion="scan">
-        <span class="vm-stage"><img class="vm-media" src="${IMG}Resonancia%20magnetica.png" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('resonancia')}</span>
         <span class="th-modality-number">01 / IMAGENOLOGÍA</span>
         <div><h2>Resonancia Magnética</h2><p>Estudios convencionales y especializados.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
       <a class="th-modality" href="/estudios-tac.html" data-visual-motion="scan">
-        <span class="vm-stage"><img class="vm-media" src="${IMG}TAC.png" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('tomografia')}</span>
         <span class="th-modality-number">02 / IMAGENOLOGÍA</span>
         <div><h2>Tomografía</h2><p>Tomografía multidetectores y otras modalidades.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
       <a class="th-modality" href="/estudios-rayosx.html" data-visual-motion="scan">
-        <span class="vm-stage"><img class="vm-media" src="${IMG}Rayos%20X.png" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('rayos-x')}</span>
         <span class="th-modality-number">03 / IMAGENOLOGÍA</span>
         <div><h2>Rayos X</h2><p>Estudios radiográficos según indicación médica.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
       <a class="th-modality" href="/estudios-mamografia.html" data-visual-motion="scan">
-        <span class="vm-stage"><img class="vm-media" src="${IMG}Mamografia.png" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('mamografia')}</span>
         <span class="th-modality-number">04 / IMAGENOLOGÍA</span>
         <div><h2>Mamografía</h2><p>Estudios de imagen para evaluación mamaria.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
       <a class="th-modality" href="/estudios-us.html" data-visual-motion="scan">
-        <span class="vm-stage"><img class="vm-media" src="${IMG}Ultrasonografia.png" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('ultrasonografia')}</span>
         <span class="th-modality-number">05 / IMAGENOLOGÍA</span>
         <div><h2>Ultrasonografía</h2><p>Ultrasonido convencional y Doppler.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
       <a class="th-modality th-modality--lab" href="/laboratorio.html" data-visual-motion="lab">
-        <span class="vm-stage"><img class="vm-media" src="${LAB_IMAGE}" alt="" loading="lazy" decoding="async" /></span>
+        <span class="vm-stage">${serviceImage('laboratorio')}</span>
         <span class="th-modality-number">06 / LABORATORIO</span>
         <div><h2>Laboratorio Clínico</h2><p>Exámenes y perfiles para el seguimiento clínico.</p><span class="th-modality-link" aria-hidden="true">→</span></div>
       </a>
@@ -115,7 +117,7 @@ export function renderHomePage() {
 
     <section id="laboratorio" class="th-lab-feature" aria-labelledby="lab-title">
       <div class="th-lab-image vm-stage" data-visual-motion="lab">
-        <img class="vm-media" src="${LAB_IMAGE}" alt="Material de laboratorio clínico, imagen ilustrativa" loading="lazy" decoding="async" />
+        ${serviceImage('laboratorio', 'Material de laboratorio clínico, imagen ilustrativa', true)}
       </div>
       <div class="th-lab-content">
         <div class="th-section-label">Laboratorio Clínico</div>

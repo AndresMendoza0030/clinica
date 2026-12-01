@@ -11,7 +11,9 @@ for (const path of ['/', '/index.html','/estudios.html','/estudios-rm.html','/es
 const home = await (await worker.fetch(new Request('https://test.local/'))).text();
 const slides = [...home.matchAll(/<figure class="hc-slide [^"]+"[^>]*>\s*(<img [^>]+>)/g)].map(match => match[1]);
 assert.equal(slides.length, 4);
-const preload = home.match(/<link rel="preload" as="image"[^>]+>/)[0];
+const imagePreloads = [...home.matchAll(/<link rel="preload" as="image"[^>]+>/g)].map(match => match[0]);
+assert.ok(imagePreloads.some(tag => tag.includes('href="/navidad/pattern.webp"')));
+const preload = imagePreloads.find(tag => tag.includes('imagesrcset='));
 const attribute = (tag, name) => tag.match(new RegExp(' ' + name + '="([^"]+)"'))?.[1];
 assert.equal(attribute(preload, 'href'), attribute(slides[0], 'src'));
 assert.equal(attribute(preload, 'imagesrcset'), attribute(slides[0], 'srcset'));
