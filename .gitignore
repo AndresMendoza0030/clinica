@@ -4,3 +4,6 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# Rebuilt by Wrangler before dev and deploy.
+/public/assets/navidad/

@@ -100,7 +100,7 @@ export default {
       if (request.method === "GET") {
         body = applySearchMetadata(applyVisualUpgrade(render(), path), path);
         if (!isPrivatePortal) {
-          body = applyChristmasTheme(body).replace("</body>", LunaPatients(isEnabled(env)) + "</body>");
+          body = applyChristmasTheme(body).replace("</body>", LunaPatients(isEnabled(env), true) + "</body>");
         }
       }
       return new Response(body, {

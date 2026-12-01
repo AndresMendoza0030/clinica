@@ -1,4 +1,18 @@
 (() => {
+  // The seasonal theme draws Luna through CSS. Mount her usual SVG artwork
+  // only if the page actually switches back to the classic presentation.
+  const classicAvatars = document.querySelectorAll('template[data-classic-luna]');
+  if (classicAvatars.length) {
+    const observer = new MutationObserver(showClassicLuna);
+    function showClassicLuna() {
+      if (document.documentElement.dataset.lighting === 'led') return;
+      observer.disconnect();
+      for (const avatar of classicAvatars) avatar.replaceWith(avatar.content);
+    }
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lighting'] });
+    showClassicLuna();
+  }
+
   const marks = [...document.querySelectorAll('.clinic-seasonal-mark')];
   if (!marks.length) return;
   const visible = new Set();

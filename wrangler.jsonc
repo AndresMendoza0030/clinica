@@ -5,6 +5,10 @@
   "observability": {
     "enabled": true
   },
+  "build": {
+    "command": "node scripts/build-seasonal.mjs",
+    "watch_dir": ["public/navidad", "scripts/build-seasonal.mjs"]
+  },
   "assets": {
     "directory": "./public"
   },
