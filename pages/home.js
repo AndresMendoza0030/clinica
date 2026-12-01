@@ -5,7 +5,8 @@ import { HomeTechHeader, HomeTechFooter, HomeTechStyle } from "../components/hom
 // Keep the 1536px originals available for wide and high-density displays.
 function serviceImage(name, alt = '', feature = false) {
   const base = '/assets/visuals/' + name;
-  const sizes = feature ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 54vw, 36vw';
+  // Allow for the existing hover scale/tilt as well as the grid's rendered width.
+  const sizes = feature ? '(max-width: 670px) 108vw, 54vw' : '(max-width: 760px) 54vw, 36vw';
   return `<img class="vm-media" src="${base}.webp" srcset="${base}-720.webp 720w, ${base}.webp 1536w" sizes="${sizes}" width="1536" height="1024" alt="${alt}" loading="lazy" decoding="async" />`;
 }
 
