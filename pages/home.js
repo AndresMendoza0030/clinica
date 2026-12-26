@@ -13,12 +13,6 @@ function serviceImage(name, alt = '', feature = false) {
 
 export function renderHomePage() {
   const season = newYearAt();
-  const standard = `<div class="th-kicker">Diagnóstico por Imágenes · Laboratorio Clínico</div>
-        <h1 id="hero-title">Tecnología para un diagnóstico preciso.</h1>
-        <p class="th-hero-lead">
-          En San Miguel, le ofrecemos estudios de imagen con equipos modernos de alta calidad
-          y servicios de laboratorio clínico.
-        </p>`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -33,8 +27,8 @@ export function renderHomePage() {
   <meta property="og:description" content="Tecnología diagnóstica y atención cercana en San Miguel desde 2006." />
   <meta property="og:image" content="${homeCarouselCover}" />
   <link rel="icon" type="image/webp" href="/assets/visuals/favicon.webp" />
-  ${homeCarouselPreload(season?.cover)}
-  ${season ? '<link rel="stylesheet" href="/assets/2027/saludo.css"><script defer src="/assets/2027/saludo.js"></script>' : ''}
+  ${homeCarouselPreload}
+  ${season ? '<link rel="stylesheet" href="/assets/2027/saludo.css?v=2"><script defer src="/assets/2027/saludo.js?v=2"></script>' : ''}
   <link rel="preload" href="/assets/fonts/v23/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/v23/clinic-fonts.css">
   ${HomeTechStyle()}
@@ -43,21 +37,29 @@ export function renderHomePage() {
   <a href="#contenido" class="th-skip-link" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" onfocus="this.style.cssText='position:fixed;top:12px;left:12px;background:white;color:black;padding:10px;z-index:90'" onblur="this.style.cssText='position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden'">Saltar al contenido</a>
   ${HomeTechHeader()}
   <main id="contenido">
-    <section id="inicio" class="th-home-hero" aria-labelledby="hero-title"${season ? ` data-ny-art="${season.day.art}"` : ''}>
-      ${HomeCarousel(season?.cover)}
+    <section id="inicio" class="th-home-hero" aria-labelledby="hero-title">
+      ${HomeCarousel()}
       <div class="th-shell th-hero-content">
-        ${season ? newYearGreeting(season) + `<template id="ny-original">${standard}</template>` : standard}
-        <div class="th-actions">
-          <a href="/estudios.html" class="th-button th-button-primary">Conozca Nuestros Estudios <span class="th-arrow" aria-hidden="true">→</span></a>
-          <a href="#sedes" class="th-button th-button-outline">Sedes y Contacto <span class="th-arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="th-hero-proof" aria-label="Datos institucionales">
-          <div class="th-proof"><strong>Desde 2006</strong><span>Trayectoria</span></div>
-          <div class="th-proof"><strong>3 sedes</strong><span>San Miguel</span></div>
-          <div class="th-proof"><strong>Tecnología reciente</strong><span>Equipos de imagen</span></div>
+        <div class="th-care">
+          <a class="th-location" href="#sedes">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Tres sedes en San Miguel <span aria-hidden="true">↗</span>
+          </a>
+          <h1 id="hero-title">Estudios de imagen <span>y laboratorio clínico</span></h1>
+          <p class="th-hero-lead">Resonancia magnética, tomografía, rayos X, mamografía, ultrasonografía y análisis clínicos.</p>
+          <div class="th-actions">
+            <a href="/estudios.html" class="th-button th-button-primary">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="5"/><path d="M3 12h18"/></svg>
+              Ver estudios <span class="th-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/laboratorio.html" class="th-button th-button-outline">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7L4 19a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2l-6-9V3M7.5 14h9"/></svg>
+              Ver exámenes <span class="th-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          ${season ? newYearGreeting(season) : ''}
         </div>
       </div>
-      <span class="th-photo-note" aria-hidden="true">DIAGNÓSTICO POR IMÁGENES / RM</span>
     </section>
 
     <nav class="th-modality-strip" aria-label="Nuestros servicios">

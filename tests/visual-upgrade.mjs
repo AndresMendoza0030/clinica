@@ -10,8 +10,7 @@ for (const path of ['/', '/index.html','/estudios.html','/estudios-rm.html','/es
 }
 const home = await (await worker.fetch(new Request('https://test.local/'))).text();
 const slides = [...home.matchAll(/<figure class="hc-slide [^"]+"[^>]*>\s*(<img [^>]+>)/g)].map(match => match[1]);
-const festive = home.includes('id="ny27"');
-assert.equal(slides.length, festive ? 5 : 4);
+assert.equal(slides.length, 4);
 const imagePreloads = [...home.matchAll(/<link rel="preload" as="image"[^>]+>/g)].map(match => match[0]);
 assert.ok(!imagePreloads.some(tag => tag.includes('/navidad/')));
 const preload = imagePreloads.find(tag => tag.includes('imagesrcset='));
@@ -20,10 +19,10 @@ assert.equal(attribute(preload, 'href'), attribute(slides[0], 'src'));
 assert.equal(attribute(preload, 'imagesrcset'), attribute(slides[0], 'srcset'));
 assert.equal(attribute(preload, 'imagesizes'), attribute(slides[0], 'sizes'));
 assert.equal(attribute(slides[0], 'fetchpriority'), 'high');
-for (const [index, base] of ['portada-medico-detalle-v3', 'portada-recepcion'].entries()) {
+for (const [index, base] of ['portada-interpretacion-espaldas-v3', 'portada-laboratorio', 'portada-medico-detalle-v3', 'portada-recepcion'].entries()) {
   const webPath = '/assets/visuals/' + base;
-  assert.equal(attribute(slides[index + Number(festive)], 'src'), webPath + '.webp');
-  assert.equal(attribute(slides[index + Number(festive)], 'srcset'), webPath + '-720.webp 720w, ' + webPath + '.webp 1536w');
+  assert.equal(attribute(slides[index], 'src'), webPath + '.webp');
+  assert.equal(attribute(slides[index], 'srcset'), webPath + '-720.webp 720w, ' + webPath + '.webp 1536w');
   for (const suffix of ['', '-720']) {
     assert.ok(fs.existsSync(new URL('../public' + webPath + suffix + '.webp', import.meta.url)));
   }

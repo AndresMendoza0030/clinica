@@ -131,6 +131,67 @@ export function HomeTechStyle() {
       html { scroll-behavior:auto; }
       .th-body *, .th-body *::before, .th-body *::after { transition:none!important; animation:none!important; }
     }
+    /* The study catalog remains the primary action in every season. */
+    #inicio.th-home-hero {
+      background:radial-gradient(ellipse at 60% 100%,#1d3b59 0,transparent 70%),#0a1a2b;
+      min-height:0;
+    }
+    #inicio .th-hero-content {
+      padding-block:clamp(45px,4.4vw,76px);min-height:clamp(520px,44vw,680px);
+      display:flex;align-items:center;
+    }
+    #inicio .th-care {width:46%;max-width:46%;container-type:inline-size}
+    #inicio .th-location {
+      display:inline-flex;align-items:center;gap:9px;min-height:36px;
+      font-size:14px;font-weight:650;color:#dfebf6;letter-spacing:.01em;
+    }
+    #inicio .th-location svg,#inicio .th-location span {color:#ffbc9e}
+    #inicio .th-location:hover {text-decoration:underline;text-underline-offset:4px}
+    #inicio #hero-title {
+      font-size:clamp(32px,3.8vw,65px);font-size:clamp(32px,10.1cqw,66px);
+      line-height:1.095;letter-spacing:-.052em;font-weight:740;max-width:100%;margin:17px 0 19px;
+    }
+    #hero-title span {display:block;color:#cde0f1}
+    #inicio .th-hero-lead {font-size:clamp(16px,1.25vw,19px);line-height:1.62;color:#dfe7ed;text-wrap:pretty}
+    #inicio .th-actions {gap:12px;margin-top:26px;max-width:100%}
+    #inicio .th-button {gap:10px;letter-spacing:0;font-size:14px;min-height:50px;border-radius:7px;padding:12px 20px}
+    #inicio .th-button-primary {background:#bb342e}
+    #inicio .th-button-primary:hover {background:#ce423d}
+    #inicio .th-button-outline {border-color:#b4c8d7aa}
+    #inicio .th-arrow {font-size:18px;margin-left:5px}
+    #inicio .hc-carousel {container-type:inline-size}
+    #inicio .hc-controls {left:clamp(12px,4cqw,32px);right:88px;gap:6px;max-width:350px}
+    #inicio .hc-dot {width:clamp(28px,9cqw,42px)}
+    #inicio .hc-caption {right:78px;left:clamp(16px,4cqw,32px)}
+    #inicio .hc-arrow {flex:none;background:#07172933}
+    #inicio .hc-arrow:hover {background:#071729aa}
+    body.hc-compact-assistant #luna-launch {padding:7px;min-height:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px))}
+    body.hc-compact-assistant .luna-launch-copy {display:none}
+    @container (max-width: 425px) {
+      #inicio .th-actions {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      #inicio .th-button {gap:7px;padding:11px 6px;min-height:46px;font-size:13px}
+      #inicio .th-arrow {margin:0}
+      #inicio .th-button svg {width:18px;height:18px}
+    }
+    @container (max-width: 344px) {
+      #inicio .th-button {font-size:12px}
+      #inicio .th-arrow {display:none}
+    }
+    @media(max-width:1000px) {
+      #inicio .th-hero-content {padding-inline:4vw}
+      #inicio .th-hero-lead {font-size:15px}
+    }
+    @media(max-width:760px) {
+      #inicio .th-hero-content {padding:24px 6vw 26px;min-height:0}
+      #inicio .th-care {width:100%;max-width:100%}
+      #inicio .th-location {font-size:13px}
+      #inicio #hero-title {font-size:clamp(28px,8.8vw,50px);margin:11px 0 15px}
+      #inicio .th-actions {margin-top:21px}
+      #inicio .hc-carousel {aspect-ratio:1.2;min-height:270px;max-height:none}
+      #inicio .hc-controls {bottom:12px;right:81px}
+      #inicio .hc-caption {bottom:76px}
+      #inicio .hc-caption strong {font-size:clamp(18px,5.2vw,24px);margin-top:6px}
+    }
   </style>
   `;
 }
