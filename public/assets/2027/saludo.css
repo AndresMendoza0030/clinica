@@ -1,0 +1,84 @@
+/* Only the seasonal hero changes. Keep navigation, medical links and contact controls in place. */
+#inicio[data-ny-art] {
+  --night: #07162c;
+  --halo: #17345a;
+  --gold: #f8d798;
+  min-height: 0;
+  background: radial-gradient(ellipse 55% 105% at 50% 95%,var(--halo),transparent 88%),var(--night);
+}
+#inicio[data-ny-art="rojo"] { --night:#230307; --halo:#630e22; }
+#inicio[data-ny-art="luna2027"] { --night:#31111c; --halo:#722432; }
+#inicio[data-ny-art] .th-hero-content {
+  padding-block:clamp(48px,5vw,92px);
+  min-height:clamp(564px,45vw,740px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+#inicio[data-ny-art] .th-hero-proof {display:none}
+#ny27 {max-width:46%;color:#fff9ed}
+#ny27 .ny-date {display:flex;align-items:center;gap:12px;font:600 11px/1.5 var(--th-mono);letter-spacing:.115em;text-transform:uppercase;color:var(--gold)}
+#ny27 .ny-date i {height:1px;width:28px;background:currentColor;opacity:.64}
+#ny27 h1 {color:inherit;max-width:100%;font:650 clamp(42px,4.7vw,78px)/1.06 var(--th-font);letter-spacing:-.046em;margin:26px 0 18px}
+#ny27 h1 em {display:block;color:var(--gold);font:italic 400 1.15em/.99 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+#ny27 .th-hero-lead {max-width:28em;color:#fff7ebed;font:450 clamp(15px,1.2vw,18px)/1.65 var(--th-font);text-wrap:pretty}
+#ny27 .ny-clock:not([hidden]) {display:flex;gap:clamp(21px,2.25vw,38px);margin-top:30px;color:#f6dcbc}
+#ny27 .ny-clock span {display:grid;text-align:center;gap:7px;font:500 10px/1.2 var(--th-mono);letter-spacing:.1em;text-transform:uppercase;position:relative}
+#ny27 .ny-clock b {font:500 clamp(30px,2.8vw,44px)/1.1 var(--th-font);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:white;min-width:1.45em}
+#ny27 .ny-clock span+span::before {content:"";position:absolute;top:12%;left:clamp(-19px,-1.125vw,-10.5px);height:47%;width:1px;background:#f7d89957}
+#inicio[data-ny-art] .th-actions {gap:12px;margin-top:34px;max-width:49%}
+#inicio[data-ny-art] .th-button {padding:13px 17px;gap:14px;letter-spacing:.01em;min-height:48px;border-radius:6px}
+#inicio[data-ny-art] .th-button-primary {color:#31131b!important;background:#f8d798}
+#inicio[data-ny-art] .th-button-primary:hover {background:#fff3d9}
+#inicio[data-ny-art] .th-button-outline {border-color:#fff8}
+#inicio[data-ny-art] .hc-carousel {background:var(--night);container-type:inline-size}
+#inicio[data-ny-art] .hc-festive::after {background:linear-gradient(transparent 69%,#08121a26 78%,#08121aab 100%);pointer-events:none}
+#inicio[data-ny-art] .ny-art {position:absolute;top:32%;left:51%;transform:translate(-50%,-50%);font:400 clamp(70px,11vw,180px)/1 Georgia,'Times New Roman',serif;font-size:23cqw;letter-spacing:-.055em;color:var(--gold);background:linear-gradient(#ffe6aa 15%,#fff5cc 46%,#e6a443 82%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;pointer-events:none}
+#inicio[data-ny-art="rojo"] .ny-art {display:none}
+#inicio[data-ny-art="rojo"] .hc-festive {background:#260101}
+#inicio[data-ny-art="rojo"] .hc-festive img {object-fit:contain}
+#inicio[data-ny-art="luna2027"] .hc-festive img {object-position:70% 30%}
+#inicio[data-ny-art="luna2027"] .ny-art {top:35%;left:21%;font-size:15cqw;background:none;color:#87212c;-webkit-text-fill-color:currentColor}
+#inicio[data-ny-art="luna2027"] .hc-festive::after {background:linear-gradient(transparent 67%,#30121eee)}
+#inicio[data-ny-art] .hc-controls {border:0;bottom:18px;padding:0}
+#inicio[data-ny-art] .hc-dot {width:clamp(25px,5.4cqw,42px)}
+#inicio[data-ny-art] .hc-arrow {background:#090e1a40}
+#inicio[data-ny-art] .hc-arrow:hover {background:#090e1a90}
+@media (min-width:761px) and (max-width:1130px) {
+  #ny27 .ny-date {font-size:10px;gap:8px;letter-spacing:.08em}
+  #inicio[data-ny-art] .th-hero-content {padding-block:40px}
+  #inicio[data-ny-art] .th-actions {gap:9px}
+  #inicio[data-ny-art] .th-button {font-size:11px;gap:7px;padding:11px}
+  #inicio[data-ny-art] .hc-festive img {object-fit:contain}
+  #inicio[data-ny-art="miguel"] .hc-festive {background:#071b42}
+  #inicio[data-ny-art="miguel"] .ny-art {top:calc(50% - 17cqw)}
+  #inicio[data-ny-art="luna2027"] .hc-festive {background:#fcebd5}
+  #inicio[data-ny-art="luna2027"] .hc-festive img {object-position:center}
+  #inicio[data-ny-art="luna2027"] .ny-art {top:calc(50% - 14cqw)}
+}
+@media (max-width:760px) {
+  #inicio[data-ny-art] .th-hero-content {padding:32px 6vw 30px;min-height:0}
+  #ny27 {max-width:100%}
+  #ny27 .ny-date {font-size:clamp(9px,2.5vw,11px);gap:8px;letter-spacing:.06em}
+  #ny27 .ny-date svg {width:18px;height:18px}
+  #ny27 .ny-date i {width:18px}
+  #ny27 h1 {font-size:clamp(39px,11.7vw,58px);margin:18px 0 14px}
+  #ny27 .th-hero-lead {font-size:15px;line-height:1.55}
+  #ny27 .ny-clock:not([hidden]) {margin-top:22px;gap:6vw}
+  #ny27 .ny-clock span {gap:4px;font-size:9px}
+  #ny27 .ny-clock span+span::before {left:-3vw}
+  #inicio[data-ny-art] .th-actions {margin-top:24px;flex-direction:row;max-width:100%;gap:9px}
+  #inicio[data-ny-art] .th-button {padding:11px;gap:8px;min-height:44px;font-size:11px}
+  #inicio[data-ny-art] .hc-carousel {aspect-ratio:1;min-height:0;max-height:none}
+  #inicio[data-ny-art] .hc-controls {bottom:14px;left:5vw;right:5vw}
+  #inicio[data-ny-art] .hc-dot {width:9vw}
+}
+@media (max-width:400px) {
+  #inicio[data-ny-art] .th-actions {display:grid;grid-template-columns:1.25fr 1fr}
+  #inicio[data-ny-art] .th-button {padding:10px 5px;line-height:1.35;text-align:center;gap:5px}
+}
+@media (min-width:1600px) {
+  #inicio[data-ny-art] .hc-festive img {object-fit:contain}
+  #inicio[data-ny-art="miguel"] .ny-art {font-size:150px}
+  #inicio[data-ny-art="luna2027"] .hc-festive {background:#fcebd5}
+  #inicio[data-ny-art="luna2027"] .hc-festive img {object-position:center}
+  #inicio[data-ny-art="luna2027"] .ny-art {left:calc(50% - 210px);font-size:100px}
+}

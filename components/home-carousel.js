@@ -1,13 +1,13 @@
-const slides = [
+const regularSlides = [
   {
-    image: '/navidad/interiores/medico',
+    image: '/assets/visuals/portada-medico-detalle-v3',
     title: 'Atención médica',
-    alt: 'Médico con gabacha blanca de la clínica y tableta, con una pequeña corona navideña al fondo. Imagen ilustrativa.',
+    alt: 'Médico con gabacha blanca de la clínica y tableta. Imagen ilustrativa.',
   },
   {
-    image: '/navidad/interiores/recepcion',
+    image: '/assets/visuals/portada-recepcion',
     title: 'Recepción y sala de espera',
-    alt: 'Sala de espera con flor de Pascua y una guirnalda de luces cálidas en el mostrador. Recreación de la recepción de la clínica.',
+    alt: 'Sala de espera y mostrador de atención. Recreación de la recepción de la clínica.',
   },
   {
     image: '/assets/visuals/portada-interpretacion-espaldas-v3',
@@ -22,17 +22,21 @@ const slides = [
 ];
 
 const imageSizes = '(max-width: 760px) 130vw, 1000px';
-const imageSources = base => `${base}-720.webp 720w, ${base}.webp 1536w`;
-export const homeCarouselCover = slides[0].image + '.webp';
-export const homeCarouselPreload = `<link rel="preload" as="image" href="${homeCarouselCover}" imagesrcset="${imageSources(slides[0].image)}" imagesizes="${imageSizes}" fetchpriority="high" />`;
+const sources = ({image, festive}) => `${image}-720.webp 720w, ${image}.webp ${festive ? 1254 : 1536}w`;
+export const homeCarouselCover = regularSlides[0].image + '.webp';
+export function homeCarouselPreload(cover = regularSlides[0]) {
+  return `<link rel="preload" as="image" href="${cover.image}.webp" imagesrcset="${sources(cover)}" imagesizes="${imageSizes}" fetchpriority="high" />`;
+}
 
-export function HomeCarousel() {
+export function HomeCarousel(cover) {
+  const slides = cover ? [cover, ...regularSlides] : regularSlides;
   return `<div class="v3-home-art hc-carousel" role="region" aria-roledescription="carrusel" aria-label="Conozca nuestra clínica">
     <p id="hc-help" class="hc-sr-only">Deslice para explorar las ${slides.length} imágenes. También puede usar las flechas del teclado.</p>
     <div id="hc-viewport" class="hc-viewport" tabindex="0" aria-label="Imágenes de la clínica" aria-describedby="hc-help">
-      ${slides.map((slide, index) => `<figure class="hc-slide hc-slide--${index + 1}" role="group" aria-roledescription="diapositiva" aria-label="${index + 1} de ${slides.length}: ${slide.title}">
-        <img src="${slide.image}.webp" srcset="${imageSources(slide.image)}" sizes="${imageSizes}" width="1536" height="1024" alt="${slide.alt}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
-        <figcaption class="hc-caption"><span class="hc-eyebrow">CLÍNICA DR. MENDOZA <span aria-hidden="true">/ ${String(index + 1).padStart(2, '0')}</span></span><strong>${slide.title}</strong></figcaption>
+      ${slides.map((slide, index) => `<figure class="hc-slide ${slide.festive ? 'hc-festive' : 'hc-slide--' + (index + 1 - Number(!!cover))}" role="group" aria-roledescription="diapositiva" aria-label="${index + 1} de ${slides.length}: ${slide.title}">
+        <img src="${slide.image}.webp" srcset="${sources(slide)}" sizes="${imageSizes}" ${slide.festive ? 'width="1254" height="1254"' : 'width="1536" height="1024"'} alt="${slide.alt}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+        ${slide.festive ? '<figcaption class="ny-art" aria-hidden="true">2027</figcaption>' :
+        `<figcaption class="hc-caption"><span class="hc-eyebrow">CLÍNICA DR. MENDOZA <span aria-hidden="true">/ ${String(index + 1 - Number(!!cover)).padStart(2, '0')}</span></span><strong>${slide.title}</strong></figcaption>`}
       </figure>`).join('')}
     </div>
     <div class="hc-controls" hidden>
@@ -104,7 +108,22 @@ export const HomeCarouselScript = `<script>
   }
   root.querySelector('[data-hc-prev]').addEventListener('click', () => go(current - 1));
   root.querySelector('[data-hc-next]').addEventListener('click', () => go(current + 1));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => go(index)));
+  dots.forEach(dot => dot.addEventListener('click', () => go(dots.indexOf(dot))));
+  if (slides[0].classList.contains('hc-festive')) {
+    root.addEventListener('clinic:season-end', () => {
+      slides.shift().remove();
+      dots.shift().remove();
+      root.querySelector('#hc-help').textContent = 'Deslice para explorar las ' + slides.length + ' imágenes. También puede usar las flechas del teclado.';
+      slides.forEach((slide, index) => {
+        const title = slide.querySelector('strong').textContent;
+        slide.setAttribute('aria-label', (index + 1) + ' de ' + slides.length + ': ' + title);
+        dots[index].dataset.hcGo = index;
+        dots[index].setAttribute('aria-label', 'Ver imagen ' + (index + 1) + ': ' + title);
+      });
+      go(Math.max(0, current - 1), true);
+      sync(false);
+    }, {once: true});
+  }
   viewport.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => sync()); }, {passive:true});
   viewport.addEventListener('keydown', event => {
     const destinations = {ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1};
