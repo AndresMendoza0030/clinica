@@ -1,4 +1,5 @@
 import { Sedes } from '../components/sedes.js';
+import { newYearAt, newYearGreeting } from '../components/new-year.js';
 import { HomeCarousel, homeCarouselCover, homeCarouselPreload } from '../components/home-carousel.js';
 import { HomeTechHeader, HomeTechFooter, HomeTechStyle } from "../components/home-tech-style.js";
 
@@ -11,6 +12,13 @@ function serviceImage(name, alt = '', feature = false) {
 }
 
 export function renderHomePage() {
+  const season = newYearAt();
+  const standard = `<div class="th-kicker">Diagnóstico por Imágenes · Laboratorio Clínico</div>
+        <h1 id="hero-title">Tecnología para un diagnóstico preciso.</h1>
+        <p class="th-hero-lead">
+          En San Miguel, le ofrecemos estudios de imagen con equipos modernos de alta calidad
+          y servicios de laboratorio clínico.
+        </p>`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,7 +33,8 @@ export function renderHomePage() {
   <meta property="og:description" content="Tecnología diagnóstica y atención cercana en San Miguel desde 2006." />
   <meta property="og:image" content="${homeCarouselCover}" />
   <link rel="icon" type="image/webp" href="/assets/visuals/favicon.webp" />
-  ${homeCarouselPreload}
+  ${homeCarouselPreload(season?.cover)}
+  ${season ? '<link rel="stylesheet" href="/assets/2027/saludo.css"><script defer src="/assets/2027/saludo.js"></script>' : ''}
   <link rel="preload" href="/assets/fonts/v23/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/v23/clinic-fonts.css">
   ${HomeTechStyle()}
@@ -34,15 +43,10 @@ export function renderHomePage() {
   <a href="#contenido" class="th-skip-link" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" onfocus="this.style.cssText='position:fixed;top:12px;left:12px;background:white;color:black;padding:10px;z-index:90'" onblur="this.style.cssText='position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden'">Saltar al contenido</a>
   ${HomeTechHeader()}
   <main id="contenido">
-    <section id="inicio" class="th-home-hero" aria-labelledby="hero-title">
-      ${HomeCarousel()}
+    <section id="inicio" class="th-home-hero" aria-labelledby="hero-title"${season ? ` data-ny-art="${season.day.art}"` : ''}>
+      ${HomeCarousel(season?.cover)}
       <div class="th-shell th-hero-content">
-        <div class="th-kicker">Diagnóstico por Imágenes · Laboratorio Clínico</div>
-        <h1 id="hero-title">Tecnología para un diagnóstico preciso.</h1>
-        <p class="th-hero-lead">
-          En San Miguel, le ofrecemos estudios de imagen con equipos modernos de alta calidad
-          y servicios de laboratorio clínico.
-        </p>
+        ${season ? newYearGreeting(season) + `<template id="ny-original">${standard}</template>` : standard}
         <div class="th-actions">
           <a href="/estudios.html" class="th-button th-button-primary">Conozca Nuestros Estudios <span class="th-arrow" aria-hidden="true">→</span></a>
           <a href="#sedes" class="th-button th-button-outline">Sedes y Contacto <span class="th-arrow" aria-hidden="true">↗</span></a>
