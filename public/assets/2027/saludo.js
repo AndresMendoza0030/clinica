@@ -15,6 +15,11 @@
   let shown = index;
   let pending;
   let done = false;
+  // Show the full assistant label again once the hero has scrolled off screen.
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('ny-compact', !done && entry.isIntersecting);
+  }) : null;
+  observer?.observe(hero);
 
   function renderDay(day) {
     hero.dataset.nyArt = day.art;
@@ -43,6 +48,8 @@
       preload?.remove();
       if (!days[current]) {
         done = true;
+        observer?.disconnect();
+        document.body?.classList.remove("ny-compact");
         const original = hero.querySelector('#ny-original');
         card.replaceWith(original.content);
         original.remove();

@@ -71,7 +71,7 @@
   #inicio[data-ny-art] .hc-controls {bottom:14px;left:5vw;right:5vw}
   #inicio[data-ny-art] .hc-dot {width:9vw}
 }
-@media (max-width:400px) {
+@media (max-width:445px) {
   #inicio[data-ny-art] .th-actions {display:grid;grid-template-columns:1.25fr 1fr}
   #inicio[data-ny-art] .th-button {padding:10px 5px;line-height:1.35;text-align:center;gap:5px}
 }
@@ -81,4 +81,16 @@
   #inicio[data-ny-art="luna2027"] .hc-festive {background:#fcebd5}
   #inicio[data-ny-art="luna2027"] .hc-festive img {object-position:center}
   #inicio[data-ny-art="luna2027"] .ny-art {left:calc(50% - 210px);font-size:100px}
+}
+/* Keep the floating assistant clear of both arrows, including at 320 px. */
+#inicio[data-ny-art] .hc-controls {left:clamp(12px,4cqw,30px);right:90px;gap:6px;max-width:350px}
+#inicio[data-ny-art] .hc-dot {width:clamp(24px,7.5cqw,42px)}
+#inicio[data-ny-art] .hc-caption {right:90px}
+#inicio[data-ny-art] .hc-arrow {flex:none}
+body.ny-compact #luna-launch {padding:7px;min-height:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px))}
+body.ny-compact .luna-launch-copy {display:none}
+@media(max-width:359px){
+  #inicio[data-ny-art] .hc-controls {right:80px;gap:4px}
+  #inicio[data-ny-art] .hc-dot {width:24px}
+  body.ny-compact #luna-launch {right:12px;padding:6px}
 }
