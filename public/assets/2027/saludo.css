@@ -1,28 +1,137 @@
-/* The date, clock and greeting live below the service links. */
+/* The clinic's red enamel, warm gold light and midnight blue for 2027. */
+[data-clinic-ny] {--ny-gold:#ffdb93;--ny-sparks:url("/assets/2027/destellos.svg")}
+[data-clinic-ny] .th-header {
+  background:linear-gradient(104deg,#421529 -8%,#130f20 30%,#081426 73%,#271423);
+  border-bottom-color:#e7b25670
+}
+[data-clinic-ny] .clinic-seasonal-mark {position:relative;display:inline-flex;flex:none;isolation:isolate}
+[data-clinic-ny] .clinic-seasonal-mark img {display:block;transform:scale(1.07);filter:drop-shadow(0 0 7px #ffb33e30)}
+[data-clinic-ny] .clinic-seasonal-mark::after {
+  content:"✦";position:absolute;right:-4px;top:-6px;font:16px/1 Georgia,serif;
+  color:#fff2bf;text-shadow:0 0 6px #ffb338,0 0 11px #ff9b28
+}
+[data-clinic-ny] .th-brand::after {
+  content:"2027";line-height:1;color:#ffdb91;border-left:1px solid #edc47873;padding:4px 0 5px 12px;
+  font:normal 23px/1 Georgia,serif;letter-spacing:-.035em
+}
+[data-clinic-ny] .th-brand-name strong,[data-clinic-ny] .cf-brand strong,
+[data-clinic-ny] .th-header .th-nav a[aria-current="page"],[data-clinic-ny] .th-nav-contact span,
+[data-clinic-ny] .th-header .th-nav a:hover {color:var(--ny-gold)}
+[data-clinic-ny] .th-header .th-nav a[aria-current="page"]::after {background:var(--ny-gold);box-shadow:0 0 10px #ffc75a73}
+[data-clinic-ny] .th-menu-button {border-color:#ffda9570}
+[data-clinic-ny] .th-menu-button span {background:var(--ny-gold)}
+[data-clinic-ny] #inicio.th-home-hero {
+  background:radial-gradient(ellipse at 0 0,#7d1a30 0%,#42132a 22%,transparent 52%),
+    radial-gradient(ellipse at 44% 110%,#233556,transparent 52%),#0a1125
+}
+[data-clinic-ny] #inicio.th-home-hero::before {
+  display:block;inset:0 49% 0 0;pointer-events:none;opacity:.7;
+  background:var(--ny-sparks) left -83px top -74px / 192px auto no-repeat,
+    var(--ny-sparks) right -42px top -37px / 162px auto no-repeat,
+    var(--ny-sparks) left -92px bottom -97px / 226px auto no-repeat
+}
+[data-clinic-ny] #inicio .th-location svg,[data-clinic-ny] #inicio .th-location span,
+[data-clinic-ny] #inicio #hero-title span,[data-clinic-ny] #inicio .hc-eyebrow {color:var(--ny-gold)}
+[data-clinic-ny] #inicio .th-hero-lead {color:#f3eced}
+[data-clinic-ny] #inicio .th-button-primary {
+  color:#37121a!important;background:linear-gradient(115deg,#efbf6b,#ffe6ae 49%,#efbe68);
+  box-shadow:inset 0 0 0 1px #ffe4aa
+}
+[data-clinic-ny] #inicio .th-button-primary:hover {background:#ffe7b4}
+[data-clinic-ny] #inicio .th-button-outline,[data-clinic-ny] #inicio .hc-arrow {border-color:#ffda95a6}
+[data-clinic-ny] #inicio .hc-dot[aria-current="true"] span {background:var(--ny-gold)}
+[data-clinic-ny] #inicio .hc-carousel {border-left:1px solid #e0bd77a6}
+[data-clinic-ny] #inicio .hc-controls {border-top-color:#ebd39a61}
+[data-clinic-ny] #inicio .hc-slide::after {background:linear-gradient(180deg,transparent 48%,#0c102433 62%,#0c1024ed)}
+[data-clinic-ny] #luna-launch {outline:2px solid #f1c373;outline-offset:1px}
+[data-clinic-ny][data-ny-contacts] #luna-launch {
+  padding:5px;min-height:0;right:calc(10px + env(safe-area-inset-right,0px));
+  bottom:calc(14px + env(safe-area-inset-bottom,0px))
+}
+[data-clinic-ny][data-ny-contacts] #luna-launch .luna-launch-copy {display:none}
 #ny27 {
-  border-top:1px solid #ffffff30;display:flex;align-items:center;gap:18px;
-  padding-top:24px;margin-top:34px;max-width:100%;color:#e6ebf1;
+  border-top:1px solid #edce944a;display:flex;align-items:center;gap:19px;
+  padding-top:22px;margin-top:30px;max-width:100%;color:#f3edf1
 }
-#ny27 .ny-thumb {position:relative;flex:none;width:88px;border-radius:11px;overflow:hidden;background:#152945}
-#ny27 .ny-thumb img {display:block;width:100%;height:auto;aspect-ratio:1}
-#ny27 .ny-thumb[data-art="miguel"]::after {
-  content:"2027";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);
-  color:#ffe0a0;font:normal 18px/1 Georgia,serif;letter-spacing:-.04em;
+#ny27 .ny-thumb {
+  flex:none;width:28%;max-width:154px;border-radius:9px;overflow:hidden;display:block;
+  background:#080f1f;box-shadow:0 0 0 1px #fae2a280,0 4px 15px #05081566;text-align:center
 }
-#ny27 .ny-line {display:flex;align-items:baseline;gap:5px 16px;flex-wrap:wrap}
-#ny27 strong {font-size:15px;line-height:1.4;font-weight:750;color:#ffdc9b}
-#ny27 .ny-clock:not([hidden]) {display:flex;gap:9px;font:500 11px/1.5 var(--th-mono);color:#ddc799;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ny27 .ny-thumb:hover {box-shadow:0 0 0 2px var(--ny-gold)}
+#ny27 .ny-thumb img {display:block;width:100%;height:auto;aspect-ratio:3/2}
+#ny27 .ny-thumb span {display:block;padding:4px 3px 5px;font:650 11px/1.3 var(--th-font);color:#ffde9d;text-wrap:balance}
+#ny27 .ny-line {display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+#ny27 strong {font-size:16px;line-height:1.35;font-weight:780;color:var(--ny-gold)}
+#ny27 .ny-clock:not([hidden]) {display:flex;gap:8px;font:500 11px/1.5 var(--th-mono);color:#efd6a3;white-space:nowrap;font-variant-numeric:tabular-nums}
 #ny27 b {font-weight:600;color:#ffebb9}
 #ny27 p {margin:6px 0 0;font:450 14px/1.55 var(--th-font);text-wrap:pretty}
-@media (min-width:761px) and (max-width:1050px), (max-width:520px){
-  #ny27 {gap:13px;margin-top:24px;padding-top:18px}
-  #ny27 .ny-thumb {width:68px}
-  #ny27 .ny-thumb[data-art="miguel"]::after {font-size:15px}
+/* Keep contact details on light cards. Lights can be switched off for wayfinding. */
+[data-clinic-ny] #sedes {
+  padding-top:60px;background:radial-gradient(ellipse at 0 0,#60132c,transparent 46%),
+    radial-gradient(ellipse at 100% 10%,#243455,transparent 55%),#080f20;color:#fff
+}
+[data-clinic-ny] #sedes .cl-heading {margin-bottom:22px;position:relative}
+[data-clinic-ny] #sedes .cl-heading::after {
+  content:"";position:absolute;top:50%;left:50%;width:218px;height:178px;
+  transform:translate(-50%,-50%);background:var(--ny-sparks) center / contain no-repeat;opacity:.68;pointer-events:none
+}
+[data-clinic-ny] #sedes .cl-heading h2 {color:#fff7e9}
+[data-clinic-ny] #sedes .cl-eyebrow,[data-clinic-ny] #sedes .cl-map .contact-icon {color:var(--ny-gold)}
+[data-clinic-ny] #sedes .cl-eyebrow::before {background:var(--ny-gold)}
+[data-clinic-ny] #sedes .cl-heading p,[data-clinic-ny] #sedes .cl-map small {color:#e1e5ed}
+[data-clinic-ny] #sedes .cl-card {border:1px solid #e9ca8e;border-radius:12px;color:#19242d;background:#fffdf9}
+[data-clinic-ny]:not([data-ny-daylight]) #sedes .cl-card .cl-photo {
+  display:grid;place-items:center;padding:0;background:#060d1c
+}
+[data-clinic-ny] #sedes .cl-photo picture {display:block;width:100%}
+[data-clinic-ny] #sedes .cl-photo img {width:100%;height:auto}
+[data-clinic-ny]:not([data-ny-daylight]) #sedes .cl-photo::after {display:none}
+[data-clinic-ny]:not([data-ny-daylight]) #sedes [data-vm-active] .cl-photo img {transform:scale(1.025)!important}
+[data-clinic-ny] #sedes .cl-map {border-color:#ffdc9b5c}
+[data-clinic-ny] #sedes .cl-map-toolbar {color:#19242d}
+[data-clinic-ny] #sedes .ny-switch[hidden] {display:none}
+[data-clinic-ny] #sedes .ny-switch {display:flex;justify-content:flex-end;margin:0 0 16px}
+[data-clinic-ny] #sedes .ny-switch button {
+  font:700 13px/1.4 Manrope,"Segoe UI",sans-serif;display:inline-flex;align-items:center;gap:10px;
+  min-height:44px;color:#fff;background:none;border:0;padding:5px 2px;cursor:pointer
+}
+[data-clinic-ny] #sedes .ny-switch button::after {
+  content:"";border-radius:20px;width:39px;height:22px;box-shadow:0 0 0 1px #ffe5bb77;
+  background:radial-gradient(circle at 11px 50%,#fff 7px,transparent 8px),#344156
+}
+[data-clinic-ny] #sedes .ny-switch button[aria-pressed="true"]::after {
+  background:radial-gradient(circle at 28px 50%,#3a1422 7px,transparent 8px),linear-gradient(110deg,#e9aa43,#fff0c4)
+}
+[data-clinic-ny] #sedes .ny-switch span {color:var(--ny-gold);font-size:20px}
+[data-clinic-ny] #sedes .ny-switch button:focus-visible,[data-clinic-ny] #sedes summary:focus-visible {outline-color:var(--ny-gold)}
+[data-clinic-ny] footer.cf-footer {background:linear-gradient(130deg,#231426,#0c1525 44%);border-top:1px solid #edc38277}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-clinic-ny][data-visual-effects="on"] .clinic-seasonal-mark::after {animation:ny-glint 3.6s ease-in-out infinite}
+  @keyframes ny-glint {0%,100%{opacity:.55;transform:scale(.76)}50%{opacity:1;transform:scale(1.08)}}
+}
+@media(max-width:1190px){
+  [data-clinic-ny] #sedes .cl-heading::after {display:none}
+  [data-clinic-ny] #inicio.th-home-hero::before {background-size:147px,127px,158px;background-position:left -69px top -65px,right -26px top -45px,left -62px bottom -62px}
+}
+@container (max-width:490px) {
+  #ny27 {gap:14px;margin-top:24px;padding-top:19px}
+  #ny27 .ny-thumb {width:29%}
+  #ny27 .ny-thumb span {font-size:10px}
   #ny27 .ny-line {gap:3px 12px}
   #ny27 p {margin-top:5px;font-size:13px;line-height:1.48}
   #ny27 .ny-clock:not([hidden]) {font-size:10px;gap:6px}
 }
-@media (max-width:359px) {
+@media(max-width:760px){
+  [data-clinic-ny] #inicio.th-home-hero::before {inset:0;background:var(--ny-sparks) right -23px top -29px / 124px auto no-repeat}
+  [data-clinic-ny] #inicio .hc-carousel {border-left:none;border-top:1px solid #f0ca85a6}
+  [data-clinic-ny] #sedes {padding-top:48px}
+  [data-clinic-ny] #sedes .ny-switch {justify-content:flex-start}
+  [data-clinic-ny] #sedes .cl-heading {margin-bottom:12px}
+  [data-clinic-ny] .th-brand::after {font-size:19px;padding-left:9px}
+}
+@media(max-width:360px) {
   #ny27 {column-gap:10px}
-  #ny27 .ny-thumb {width:59px}
+  #ny27 .ny-thumb {width:30%}
+  [data-clinic-ny] .th-brand::after {font-size:17px;padding-left:6px}
+  [data-clinic-ny] #inicio.th-home-hero::before {background-size:98px}
 }

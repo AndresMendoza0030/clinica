@@ -1,3 +1,4 @@
+import { newYearAt, applyNewYearTheme } from './components/new-year.js';
 import { LunaPatients } from './components/luna-patients.js';
 import { handleLuna, isEnabled } from './luna/server.js';
 export { LunaBudget } from './luna/server.js';
@@ -97,7 +98,10 @@ export default {
       const isPrivatePortal = path === "/portal-pacientes" || path === "/portal-pacientes.html";
       let body = null;
       if (request.method === "GET") {
-        body = applySearchMetadata(applyVisualUpgrade(render(), path), path);
+        const season = isPrivatePortal ? null : newYearAt();
+        const page = render === renderHomePage ? render(season) : render();
+        body = applySearchMetadata(applyVisualUpgrade(page, path), path);
+        if (season) body = applyNewYearTheme(body, season);
         if (!isPrivatePortal) {
           body = body.replace("</body>", LunaPatients(isEnabled(env)) + "</body>");
         }
