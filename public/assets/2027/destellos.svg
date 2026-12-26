@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-105 -105 210 210">
+ <defs>
+  <linearGradient id="gold" x2="0%" y2="100%">
+   <stop stop-color="#fcca74"/><stop offset=".6" stop-color="#ffe4ac"/><stop offset="1" stop-color="#fabe57" stop-opacity="0"/>
+  </linearGradient>
+  <g id="spark">
+   <path fill="url(#gold)" d="M0-84 Q2-67 0-15 Q-1-58 0-84 M5-78 Q7-50 2-19 Q6-57 5-78 M14-57 L4-10 Q9-43 14-57 M36-70 Q32-56 10-19 Z M16-40 L20-57 6-19Z"/>
+   <g fill="#ffdf98">
+    <circle cy="-87" r="1.4"/><circle cx="6" cy="-82" r="1"/><circle cx="16" cy="-64" r=".8"/>
+    <circle cx="16.6" cy="-70" r=".7"/><circle cx="21" cy="-61" r="1.2"/><circle cx="29" cy="-81" r=".9"/>
+    <circle cx="38" cy="-75" r="1.6"/><circle cx="41" cy="-80" r=".8"/><circle cx="43" cy="-88" r=".55"/>
+    <circle cx="27" cy="-59" r=".6"/><circle cx="10" cy="-42" r=".8"/><circle cx="17" cy="-83" r=".7"/>
+   </g>
+  </g>
+  <path id="glint" fill="#ffe1a3" d="M0-8Q.6-.7 6 0Q.6.7 0 8Q-.6.7-6 0Q-.6-.7 0-8"/>
+  <g id="quarter"><use href="#spark"/><use href="#spark" transform="rotate(30) scale(.83)"/><use href="#spark" transform="rotate(60) scale(1.08)"/></g>
+ </defs>
+ <use href="#quarter"/><use href="#quarter" transform="rotate(90) scale(.94)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270) scale(.92)"/>
+ <use href="#glint" transform="scale(1.5)"/><use href="#glint" x="63" y="-53"/><use href="#glint" x="-51" y="70"/><use href="#glint" transform="translate(-84 -38) scale(.7)"/>
+</svg>

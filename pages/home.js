@@ -11,8 +11,7 @@ function serviceImage(name, alt = '', feature = false) {
   return `<img class="vm-media" src="${base}.webp" srcset="${base}-720.webp 720w, ${base}.webp 1536w" sizes="${sizes}" width="1536" height="1024" alt="${alt}" loading="lazy" decoding="async" />`;
 }
 
-export function renderHomePage() {
-  const season = newYearAt();
+export function renderHomePage(season = newYearAt()) {
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -28,7 +27,6 @@ export function renderHomePage() {
   <meta property="og:image" content="${homeCarouselCover}" />
   <link rel="icon" type="image/webp" href="/assets/visuals/favicon.webp" />
   ${homeCarouselPreload}
-  ${season ? '<link rel="stylesheet" href="/assets/2027/saludo.css?v=2"><script defer src="/assets/2027/saludo.js?v=2"></script>' : ''}
   <link rel="preload" href="/assets/fonts/v23/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/v23/clinic-fonts.css">
   ${HomeTechStyle()}
@@ -43,7 +41,7 @@ export function renderHomePage() {
         <div class="th-care">
           <a class="th-location" href="#sedes">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Tres sedes en San Miguel <span aria-hidden="true">↗</span>
+            ${season ? 'Conozca nuestras tres sedes' : 'Tres sedes en San Miguel'} <span aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-title">Estudios de imagen <span>y laboratorio clínico</span></h1>
           <p class="th-hero-lead">Resonancia magnética, tomografía, rayos X, mamografía, ultrasonografía y análisis clínicos.</p>

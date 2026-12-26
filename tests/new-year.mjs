@@ -26,6 +26,8 @@ try {
     assert.ok(home.includes('id="luna-launch"'));
     assert.ok(home.includes('href="#sedes"'));
     assert.equal(home.includes('id="ny27"'), active);
+    assert.equal(home.includes('data-clinic-ny="2027"'), active);
+    assert.equal(home.includes('data-ny-facade'), active);
     assert.equal(home.includes('role="timer"'), active && t < midnight);
     // No seasonal copy or artwork may take over the H1, CTAs or first slide.
     assert.equal(home.match(/<h1\b/g).length, 1);
@@ -43,6 +45,17 @@ try {
       continue;
     }
     messages.add(day.day.message);
+    assert.doesNotMatch(hero, /San Miguel|miguel-720/);
+    assert.match(hero, /Conozca nuestras tres sedes/);
+    assert.ok(hero.includes('href="#sede-' + day.day.art + '"'));
+    assert.ok(hero.includes('Ver contacto de ' + day.day.name));
+    assert.equal(home.match(/data-ny-facade/g).length, 3);
+    assert.equal(home.match(/\/assets\/2027\/marca\.webp/g).length, 2);
+    for (const branch of ['matriz', 'farid', 'advanced']) {
+      const src = '/assets/2027/' + branch;
+      assert.ok(home.includes('srcset="' + src + '-720.webp 720w, ' + src + '.webp 1536w"'));
+      assert.ok(existsSync(new URL('../public' + src + '.webp', import.meta.url)));
+    }
     assert.ok(hero.includes('<p>' + day.day.message + '</p>'));
     assert.ok(hero.includes('<strong id="ny-label">' + day.day.label + '</strong>'));
     const thumb = '/assets/2027/' + day.day.art + '-720.webp';
@@ -51,8 +64,21 @@ try {
     if (t === midnight) assert.equal(day.day.label, '¡Feliz Año Nuevo!');
   }
   assert.equal(messages.size, 9);
-  assert.ok(!(await page('/portal-pacientes')).includes('ny27'));
-  assert.ok(!(await page('/estudios')).includes('/assets/2027/'));
+  for (const t of [start, stop]) {
+    globalThis.Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [t])); }
+      static now() { return t; }
+    };
+    for (const path of ['/portal-pacientes', '/portal-pacientes.html']) {
+      assert.doesNotMatch(await page(path), /ny27|data-clinic-ny|\/assets\/2027\//);
+    }
+    for (const path of ['/estudios', '/laboratorio', '/historia']) {
+      const other = await page(path);
+      assert.equal(other.includes('/assets/2027/marca.webp'), t === start);
+      assert.equal(other.includes('data-ny-facade'), t === start && path !== '/historia');
+      assert.doesNotMatch(other, /id="ny27"|role="timer"/);
+    }
+  }
 } finally {
   globalThis.Date = RealDate;
 }
