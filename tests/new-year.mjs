@@ -27,18 +27,28 @@ try {
     assert.ok(home.includes('href="#sedes"'));
     assert.equal(home.includes('id="ny27"'), active);
     assert.equal(home.includes('role="timer"'), active && t < midnight);
+    // No seasonal copy or artwork may take over the H1, CTAs or first slide.
+    assert.equal(home.match(/<h1\b/g).length, 1);
+    const hero = home.match(/<section id="inicio"[\s\S]*?<\/section>/)[0];
+    assert.match(hero, /<h1 id="hero-title">Estudios de imagen <span>y laboratorio clínico<\/span><\/h1>/);
+    assert.match(hero, /<figure class="hc-slide hc-slide--1"[^>]*>\s*<img src="\/assets\/visuals\/portada-interpretacion-espaldas-v3.webp"/);
+    assert.match(hero, /<figure class="hc-slide hc-slide--2"[^>]*>\s*<img src="\/assets\/visuals\/portada-laboratorio.webp"/);
+    assert.doesNotMatch(hero, /Adiós|despedimos|despedir|hc-festive/);
+    for (const href of ['/estudios.html', '/laboratorio.html', '#sedes']) {
+      const link = hero.indexOf('href="' + href + '"');
+      assert.ok(link >= 0 && (!active || link < hero.indexOf('id="ny27"')));
+    }
     if (!active) {
       assert.ok(!home.includes('/assets/2027/'));
       continue;
     }
     messages.add(day.day.message);
-    assert.ok(home.includes('<span>' + day.day.first + '</span> <em>' + day.day.second + '</em>'));
-    assert.ok(home.includes(day.cover.image + '.webp'));
-    assert.ok(home.includes(day.cover.image + '-720.webp'));
-    for (const suffix of ['.webp', '-720.webp']) {
-      assert.ok(existsSync(new URL('../public' + day.cover.image + suffix, import.meta.url)));
-    }
-    if (t === midnight) assert.equal(day.day.second, 'Año Nuevo!');
+    assert.ok(hero.includes('<p>' + day.day.message + '</p>'));
+    assert.ok(hero.includes('<strong id="ny-label">' + day.day.label + '</strong>'));
+    const thumb = '/assets/2027/' + day.day.art + '-720.webp';
+    assert.ok(hero.includes('src="' + thumb + '"'));
+    assert.ok(existsSync(new URL('../public' + thumb, import.meta.url)));
+    if (t === midnight) assert.equal(day.day.label, '¡Feliz Año Nuevo!');
   }
   assert.equal(messages.size, 9);
   assert.ok(!(await page('/portal-pacientes')).includes('ny27'));

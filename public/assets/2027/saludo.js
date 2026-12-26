@@ -1,13 +1,11 @@
 (() => {
   const card = document.getElementById('ny27');
   if (!card) return;
-  const hero = card.closest('.th-home-hero');
-  const { now, start, target, dayMs, days, descriptions, index } =
+  const { now, start, target, dayMs, days, index } =
     JSON.parse(document.getElementById('ny-calendar').textContent);
   const clock = card.querySelector('[role="timer"]');
   const digits = clock ? [...clock.querySelectorAll('b')] : [];
-  const image = hero.querySelector('.hc-festive img');
-  const preload = document.querySelector('link[rel="preload"][href^="/assets/2027/"]');
+  const thumbnail = card.querySelector('.ny-thumb');
   // Tie the countdown to the server, even if the visitor has set the clock incorrectly.
   const nav = window.performance?.getEntriesByType?.("navigation")?.[0];
   const loading = nav?.responseStart ? performance.now() - nav.responseStart : 0;
@@ -15,22 +13,12 @@
   let shown = index;
   let pending;
   let done = false;
-  // Show the full assistant label again once the hero has scrolled off screen.
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
-    document.body.classList.toggle('ny-compact', !done && entry.isIntersecting);
-  }) : null;
-  observer?.observe(hero);
 
   function renderDay(day) {
-    hero.dataset.nyArt = day.art;
-    card.querySelector('[data-ny-date]').textContent = day.date;
-    card.querySelector('#hero-title span').textContent = day.first;
-    card.querySelector('#hero-title em').textContent = day.second;
+    card.querySelector('#ny-label').textContent = day.label;
     card.querySelector('p').textContent = day.message;
-    const base = '/assets/2027/' + day.art;
-    image.alt = descriptions[day.art];
-    image.srcset = base + '-720.webp 720w, ' + base + '.webp 1254w';
-    image.src = base + '.webp';
+    thumbnail.dataset.art = day.art;
+    thumbnail.querySelector('img').src = '/assets/2027/' + day.art + '-720.webp';
   }
 
   function sync() {
@@ -40,21 +28,15 @@
     const current = Math.floor((time - start) / dayMs);
     if (time >= target && clock?.isConnected) {
       clock.remove();
-      card.querySelector('[data-ny-label]').textContent = 'Año nuevo 2027';
       const year = document.querySelector('[data-clinic-year]');
       if (year) year.textContent = '2027';
     }
     if (current !== shown) {
-      preload?.remove();
       if (!days[current]) {
         done = true;
-        observer?.disconnect();
-        document.body?.classList.remove("ny-compact");
-        const original = hero.querySelector('#ny-original');
-        card.replaceWith(original.content);
-        original.remove();
-        delete hero.dataset.nyArt;
-        hero.querySelector('.hc-carousel').dispatchEvent(new Event('clinic:season-end'));
+        document.removeEventListener('visibilitychange', sync);
+        window.removeEventListener('pageshow', sync);
+        card.remove();
         return;
       }
       renderDay(days[current]);
