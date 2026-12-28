@@ -43,13 +43,13 @@ export const catalog = [
     `pages/laboratorio-${slug}.js`, `/laboratorio-${slug}.html`), quick: false})),
   entry('laboratorio', 'Laboratorio Clínico', 'Puede consultar los exámenes en nuestro catálogo y confirmar su prueba con el laboratorio de Clínica Matriz. Advanced Radiology solo realiza TAC y RM y no cuenta con laboratorio.', 'pages/laboratorio.js', '/laboratorio.html'),
   {...entry('horario_general', 'Horario general de atención', 'Con mucho gusto. Nuestro horario general de atención es:\n\nLunes a viernes: de 6:30 a. m. a 4:30 p. m.\nSábados: de 6:30 a. m. a 12:00 del mediodía.\n\nSi desea confirmar el horario de una sede o de un día festivo, nuestro equipo le atenderá con gusto por WhatsApp.', 'components/footer.js', '/#sedes'), quick:false},
-  {...entry('saludo', 'Saludo', 'Hola, con mucho gusto le ayudo. Soy Luna, su asistente de información de la Clínica Dr. Mendoza.\n\nPuede preguntarme por nuestras sedes, horarios, estudios de imagen, laboratorio y la preparación general de su examen. ¿En qué puedo orientarle?', 'luna/catalog.js', '/#sedes'), quick:false},
+  {...entry('saludo', 'Saludo', '¡Hola! Soy el asistente virtual de la Clínica Dr. Mendoza. ¿En qué puedo ayudarle?', 'luna/catalog.js', '/#sedes'), quick:false},
   {...entry('gracias', 'Agradecimiento', 'Con mucho gusto. Me alegra haberle ayudado. Si le surge otra duda sobre la clínica, aquí estaré para orientarle.', 'luna/catalog.js', '/#sedes'), quick:false},
 ];
-export const fallback = 'Con gusto le orientaré. Por el momento no cuento con información confirmada sobre esa consulta. Nuestro equipo puede ayudarle por WhatsApp; le comparto el enlace para que pueda consultar directamente.';
+export const fallback = 'Con gusto le orientaré. Por el momento no cuento con información confirmada sobre esa consulta. Nuestro equipo puede ayudarle por WhatsApp. Le comparto el enlace para que pueda consultar directamente.';
 export const clarifications = {
   sede: 'Con gusto le ayudo. ¿Sobre qué sede desea consultar: Clínica Matriz, Plaza Farid o Advanced Radiology? Así podré compartirle el contacto correspondiente.',
   preparacion: '¿Qué estudio aparece en su boleta? Si es una tomografía o resonancia, indique si dice «con contraste». Basta con el nombre del estudio.',
-  estudio: 'Con gusto le ayudo a encontrar la información. ¿Cuál es el nombre del estudio indicado en su orden? Basta con escribir el nombre; por favor, no comparta resultados ni otros datos personales.',
+  estudio: 'Con gusto le ayudo a encontrar la información. ¿Cuál es el nombre del estudio indicado en su orden? Basta con escribir el nombre. Evite compartir información personal.',
 };
 export const contact = { label: 'WhatsApp de Clínica Matriz', href: locations[0].whatsappHref };

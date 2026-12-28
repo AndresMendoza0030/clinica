@@ -23,7 +23,10 @@ try {
     assert.ok(home.includes('data-clinic-year>' + (t < midnight ? '2026' : '2027')));
     assert.ok(!home.includes('data-lighting="led" data-led-color='));
     assert.ok(!home.includes('data-classic-luna'));
-    assert.ok(home.includes('id="luna-launch"'));
+    assert.ok(home.includes('id="virtual"'));
+    assert.ok(home.includes('id="assistant"'));
+    assert.ok(home.includes('Asistente virtual'));
+    assert.ok(!home.includes('id="luna-launch"'));
     assert.ok(home.includes('href="#sedes"'));
     assert.equal(home.includes('id="ny27"'), active);
     assert.equal(home.includes('data-clinic-ny="2027"'), active);
@@ -82,4 +85,4 @@ try {
 } finally {
   globalThis.Date = RealDate;
 }
-console.log('PASS: nine unique messages, Salvadoran midnight boundaries, timer, images, Luna, contacts and return to standard home.');
+console.log('PASS: nine unique messages, Salvadoran midnight boundaries, timer, images, assistant, contacts and return to standard home.');

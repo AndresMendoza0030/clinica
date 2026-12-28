@@ -63,6 +63,17 @@ const budget=new LunaBudget({storage});
 const results=await Promise.all(Array.from({length:12},()=>budget.fetch()));assert.equal(results.filter(x=>x.status===204).length,5);cases++;
 saved={...saved,burst:0,daily:100};assert.equal((await budget.fetch()).status,429);cases++;
 saved={...saved,day:saved.day-1,minute:saved.minute-1};assert.equal((await budget.fetch()).status,204);assert.equal(saved.daily,1);cases++;
-const home=await (await worker.fetch(new Request('https://clinic.example/'))).text();assert.match(home,/Chat en preparación/);assert.match(home,/<textarea[^>]+disabled/);assert.doesNotMatch(home,/id="luna-choices"/);cases++;
-for(const path of ['/portal-pacientes','/portal-pacientes.html']) {assert.doesNotMatch(await(await worker.fetch(new Request('https://clinic.example'+path))).text(),/id="luna-panel"/);cases++;}
+const render = async (path, config = {}) =>
+ (await worker.fetch(new Request('https://clinic.example' + path), config)).text();
+const home = await render('/');
+assert.match(home, /id="assistant"[^>]*data-available="false"/);
+assert.match(home, /id="ask"[^>]*maxlength="400"/);
+assert.match(home, /id="av-shortcuts"[^>]*hidden/);
+assert.doesNotMatch(home, /id="luna-(launch|panel|choices)"/);
+assert.match(await render('/', env), /id="assistant"[^>]*data-available="true"/);
+for (const page of ['/portal-pacientes','/portal-pacientes.html']) {
+  assert.doesNotMatch(await render(page, env), /id="(?:virtual|assistant|luna-panel)"|assets\/asistente\//);
+}
+for (const item of catalog) assert.doesNotMatch(item.text, /\bluna\b|\bcitas?\b|\bcotiz|\bprecios?\b|\bresultados?\b/i);
+cases += 7 + catalog.length;
 console.log(`PASS: ${cases} Luna checks; all provider responses simulated, no paid calls. Semantic quality of a live model is not measured.`);
