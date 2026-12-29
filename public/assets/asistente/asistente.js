@@ -1,4 +1,125 @@
 (()=>{
+// La voz solo puede rellenar la pregunta visible. El chat conserva el envío
+// manual y no recibe ni guarda audio o transcripciones parciales.
+function questionDictation(dialog,form,ask,send,fold,enabled) {
+  const element=id=>dialog.querySelector('#'+id);
+  const mic=element('av-mic'), panel=element('av-voice'), note=element('av-note');
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!enabled||!mic||!panel||!Recognition||!window.isSecureContext)return;
+  const start=element('av-voice-start'), cancel=element('av-voice-cancel'), message=element('av-voice-note');
+  const original=note.textContent;
+  const privacy='El servicio de voz de su navegador puede procesar el audio en línea. Evite datos personales o médicos. Revise su pregunta antes de enviarla.';
+  element('av-privacy').textContent+=' '+privacy;
+  note.setAttribute('role','status');
+  let current=null;
+  const eligible=()=>dialog.open&&!document.hidden&&ask.isConnected&&ask.form===form&&
+    ask.tagName==='TEXTAREA'&&!ask.disabled&&!ask.readOnly&&!ask.closest('[hidden],[inert]')&&
+    !/^\/portal-pacientes(?:\.html)?\/?$/i.test(location.pathname);
+  const sensitive=value=>/(?:\b(?:dui|expediente|contrase[nñ]a|clave|pin|mi nombre es|me llamo|mi (?:diagn[oó]stico|correo|tel[eé]fono|direcci[oó]n|resultado) es)\b|@|(?:\d[\s.-]*){8})/iu.test(value);
+  function end(text=''){
+    const session=current;
+    current=null;
+    if(session){
+      clearTimeout(session.timer);
+      const rec=session.rec;
+      rec.onresult=rec.onend=rec.onstart=rec.onerror=null;
+      try{rec.abort()}catch{}
+    }
+    if(!panel.hidden)send.disabled=false;
+    panel.hidden=true;
+    mic.setAttribute('aria-expanded','false');
+    mic.title='Dictar pregunta';
+    mic.setAttribute('aria-label',mic.title);
+    note.textContent=text||original;
+  }
+  function finish(session){
+    if(session!==current)return;
+    if(!eligible()||ask.value!==session.before)return end();
+    if(!session.phrase)return end('No se detectó voz. Intente de nuevo o escriba su pregunta.');
+    const next=[session.before.trimEnd(),session.phrase].filter(Boolean).join(' ');
+    if(next.length>ask.maxLength)return end('La pregunta supera los 400 caracteres. Dicte una frase más corta.');
+    if(sensitive(next))return end('Por privacidad, repita la pregunta sin datos personales o médicos.');
+    end('Revise el texto y pulse Enviar cuando esté listo.');
+    ask.value=next;
+    ask.dispatchEvent(new Event('input',{bubbles:true}));
+    ask.scrollTop=ask.scrollHeight;
+    ask.focus({preventScroll:true});
+  }
+  function listen(){
+    if(panel.hidden||current||!eligible())return;
+    const unavailable='No se pudo dictar. Escriba o use el micrófono del teclado.';
+    try{
+      const rec=new Recognition();
+      const session=current={rec,before:ask.value,phrase:''};
+      rec.lang='es-SV';
+      rec.continuous=false;
+      rec.interimResults=false;
+      rec.onstart=()=>{
+        if(current===session&&!session.stopping)message.textContent='Escuchando… Dicte su pregunta sin datos personales o médicos.';
+      };
+      rec.onresult=event=>{
+        if(current!==session)return;
+        // Cada evento contiene el resultado acumulado, incluso frases previas.
+        const final=Array.from(event.results).filter(r=>r.isFinal).map(r=>r[0]?.transcript).join(' ')
+          .normalize('NFC').replace(/[\p{Cc}\p{Cf}\s]+/gu,' ').trim();
+        if(final)session.phrase=final;
+      };
+      rec.onend=()=>finish(session);
+      rec.onerror=event=>{
+        if(current!==session)return;
+        const errors={
+          'not-allowed':'El micrófono no tiene permiso. Puede escribir su pregunta.',
+          'no-speech':'No se detectó voz. Intente de nuevo o escriba su pregunta.',
+          network:'Se perdió la conexión de voz. Puede escribir su pregunta.'
+        };
+        end(errors[event.error]||unavailable);
+      };
+      session.timer=setTimeout(()=>{if(current===session)end('El dictado terminó por tiempo. Intente una pregunta breve.')},45000);
+      start.textContent='Detener';
+      message.textContent='Activando el micrófono…';
+      rec.start();
+    }catch{end(unavailable)}
+  }
+  mic.hidden=false;
+  mic.onclick=()=>{
+    if(!panel.hidden)return end();
+    if(!eligible()||send.disabled)return;
+    if(sensitive(ask.value)){note.textContent='Quite los datos personales antes de dictar.';return}
+    fold();
+    note.textContent=original;
+    message.textContent=privacy;
+    panel.hidden=false;
+    send.disabled=true;
+    mic.setAttribute('aria-expanded','true');
+    mic.title='Cancelar dictado';
+    mic.setAttribute('aria-label',mic.title);
+    start.disabled=false;
+    start.textContent='Empezar a dictar';
+    start.focus({preventScroll:true});
+  };
+  start.onclick=()=>{
+    if(!current)return listen();
+    if(current.stopping)return;
+    const session=current;
+    session.stopping=true;
+    start.disabled=true;
+    message.textContent='Terminando…';
+    clearTimeout(session.timer);
+    session.timer=setTimeout(()=>finish(session),5000);
+    try{session.rec.stop()}catch{end('Dicte de nuevo su pregunta.')}
+  };
+  cancel.onclick=()=>{end('Dictado cancelado.');mic.focus({preventScroll:true})};
+  dialog.addEventListener('keydown',e=>{
+    if(!panel.hidden&&e.key==='Escape'){e.preventDefault();cancel.click()}
+  });
+  dialog.addEventListener('cancel',e=>{
+    if(!panel.hidden){e.preventDefault();cancel.click()}
+  });
+  ask.addEventListener('input',()=>{if(!panel.hidden)end('Se conservó lo que escribió.')});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
+  window.addEventListener('pagehide',()=>end());
+  return {reset:end,blocked:()=>!panel.hidden,busy:value=>{mic.disabled=value;note.textContent=original}};
+}
 function setupAssistant(preview) {
   const byId = k => document.getElementById(k);
   const launch = byId('virtual'), dialog = byId('assistant');
@@ -38,6 +159,7 @@ function setupAssistant(preview) {
   byId('av-mode').textContent = inDemo ? 'Vista previa local' : enabled ? 'Clínica Dr. Mendoza' : 'Chat no disponible';
   byId('av-privacy').textContent = (inDemo ? 'Esta vista previa responde con información guardada de la clínica. Sus mensajes permanecen en este dispositivo.' : 'La clínica puede enviar su pregunta a OpenAI para identificar el tema y seleccionar una respuesta verificada.') + ' La conversación se borra al cerrar. Esta orientación no sustituye una consulta médica.';
   byId('av-note').textContent = inDemo ? 'Evite compartir datos personales o médicos.' : 'Podemos usar OpenAI. Evite enviar datos personales.';
+  const voice=questionDictation(dialog,form,ask,send,fold,enabled&&!inDemo);
   for (const link of byId('av-shortcuts').querySelectorAll('a')) link.setAttribute('href',linkFor(link.getAttribute('href')));
   const fit = () => {ask.style.height='auto';ask.style.height=Math.min(102,ask.scrollHeight)+'px'};
   function add(text, user, links) {
@@ -62,6 +184,8 @@ function setupAssistant(preview) {
     if (!user && item.offsetHeight>scroll.clientHeight-8) scroll.scrollTop+=item.getBoundingClientRect().top-scroll.getBoundingClientRect().top-8;
   }
   const reset = () => {
+    voice?.reset();
+    voice?.busy(false);
     const last=active;active=null;last?.abort();followUp=null;
     ask.value='';fold();log.replaceChildren();welcome.hidden=false;clear.hidden=true;
     send.disabled=false;status.textContent='';ask.style.height='';scroll.scrollTop=0;
@@ -107,9 +231,10 @@ function setupAssistant(preview) {
   });
   form.onsubmit=async e=>{
     e.preventDefault();
-    if (!enabled || active || !dialog.open) return;
+    if (!enabled || active || !dialog.open || voice?.blocked()) return;
+    voice?.busy(true);
     const message=ask.value.normalize('NFC').replace(/[\p{Cc}\p{Cf}]/gu,' ').trim();
-    if(!message || message.length>400){focusInput();return}
+    if(!message || message.length>400){voice?.busy(false);focusInput();return}
     const payload={message};
     if(followUp && Date.now()<followUp.expires)payload.context=followUp.id;
     followUp=null;
@@ -135,7 +260,7 @@ function setupAssistant(preview) {
       if(active===task && dialog.open){status.textContent='';add(offline.text,false,offline.links)}
     } finally {
       clearTimeout(timer);
-      if(active===task){active=null;send.disabled=false;status.textContent=''}
+      if(active===task){active=null;send.disabled=false;voice?.busy(false);status.textContent=''}
     }
   };
   function place() {

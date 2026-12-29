@@ -37,7 +37,7 @@ body:has(#assistant[open]){overflow:hidden}
 #assistant :is(p,h2){margin:0}
 #assistant .av-bar{flex:none;background:var(--av-brand);color:#fff;display:flex;align-items:center;padding:14px 15px 14px 22px;gap:5px}
 [data-clinic-ny] #assistant{border-color:#eec47f}
-[data-clinic-ny] #assistant .av-bar{background:var(--ny-sparks) no-repeat right 47px top -42px/118px 118px,var(--av-brand);border-bottom:1px solid #efc178}
+[data-clinic-ny] #assistant .av-bar{background:var(--ny-sparks,none) no-repeat right 47px top -42px/118px 118px,var(--av-brand);border-bottom:1px solid #efc178}
 #assistant .av-id{display:grid;gap:1px;margin-right:auto;line-height:1.4}
 #assistant .av-id strong{font-size:18px;font-weight:780;letter-spacing:-.025em}
 [data-clinic-ny] #assistant .av-id strong{color:var(--av-gold)}
@@ -55,6 +55,22 @@ body:has(#assistant[open]){overflow:hidden}
 #assistant #av-form:focus-within{border-color:#a52640;box-shadow:0 0 0 3px #a5264012,0 5px 14px #3418230c}
 #assistant #ask{margin:0;border:0;background:transparent;color:var(--av-ink);width:100%;outline:0!important;padding:11px 5px 11px 9px;resize:none;min-width:0;min-height:44px;max-height:102px;line-height:22px;font:500 16px/22px var(--th-font,Manrope,Arial,sans-serif);box-shadow:none}
 #assistant #ask::placeholder{color:#67738a;opacity:1}
+#assistant #av-mic{width:44px;height:44px;flex:none;border-radius:13px;color:var(--av-wine);background:#f8f2f3}
+#assistant #av-mic svg{width:22px;height:22px}
+#assistant #av-mic:disabled{cursor:default;opacity:.52}
+#assistant #av-mic[aria-expanded=true]{color:#fff;background:var(--av-wine)}
+#assistant #av-voice{font-size:13px;line-height:1.42;background:#faf7f6;border:1px solid var(--av-rule);padding:10px 12px 5px;border-radius:15px;margin:0 0 7px;overflow:auto;max-height:min(180px,40dvh)}
+#assistant #av-voice-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px}
+#assistant #av-voice-actions button{color:var(--av-muted);font-size:13px;font-weight:690;padding:0 8px;min-height:40px}
+#assistant #av-voice-actions #av-voice-start{color:var(--av-wine)}
+#assistant:has(#av-voice:not([hidden])) #av-menu{display:none}
+#assistant:has(#av-voice:not([hidden])) #av-intro .av-hero{display:none}
+#assistant:has(#av-voice:not([hidden])) #av-intro h2{font-size:18px}
+@media(max-width:350px){
+ #assistant #av-mic{width:40px}
+ #assistant #av-form{gap:3px}
+ #assistant #av-voice-actions button{padding-inline:4px}
+}
 #assistant #av-send{height:44px;width:44px;background:#9f2135;color:white;flex:none;border-radius:13px}
 #assistant #av-send svg{width:23px;height:23px;stroke-width:2}
 #assistant #av-send:disabled{opacity:.5;cursor:default}
