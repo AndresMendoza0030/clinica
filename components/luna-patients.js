@@ -1,5 +1,5 @@
 export function LunaPatients(enabled=false) {
-  return `<link rel="stylesheet" href="/assets/asistente/asistente.css?v=2027-3">
+  return `<link rel="stylesheet" href="/assets/asistente/asistente.css?v=2027-4">
 <button type="button" id="virtual" aria-haspopup="dialog" aria-controls="assistant" aria-label="Asistente virtual" title="Conversar con el asistente virtual">
   <span aria-hidden="true" class="av-portrait"></span>
   <span class="av-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>Asistente virtual</span>
@@ -20,8 +20,18 @@ export function LunaPatients(enabled=false) {
       <p id="av-status" role="status"></p>
     </div>
     <div id="av-compose">
+      <div id="av-voice" hidden>
+        <p id="av-voice-note" role="status"></p>
+        <div id="av-voice-actions">
+          <button type="button" id="av-voice-cancel">Cancelar</button>
+          <button type="button" id="av-voice-start" aria-describedby="av-voice-note">Empezar a dictar</button>
+        </div>
+      </div>
       <form id="av-form">
-        <textarea id="ask" aria-label="Escriba su pregunta" placeholder="Escriba su pregunta…" maxlength="400" rows="1" autocomplete="off" enterkeyhint="send" aria-describedby="av-note" required></textarea>
+        <textarea id="ask" aria-label="Escriba su pregunta" placeholder="Su pregunta…" maxlength="400" rows="1" autocomplete="off" enterkeyhint="send" aria-describedby="av-note" required></textarea>
+        <button type="button" id="av-mic" aria-label="Dictar pregunta" title="Dictar pregunta" aria-controls="av-voice" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+        </button>
         <button type="submit" id="av-send" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
       </form>
       <p id="av-note">Evite compartir datos personales o médicos.</p>
@@ -40,5 +50,5 @@ export function LunaPatients(enabled=false) {
     </div>
   </div>
 </dialog>
-<script src="/assets/asistente/asistente.js?v=2027-1" defer></script>`;
+<script src="/assets/asistente/asistente.js?v=2027-2" charset="utf-8" defer></script>`;
 }
