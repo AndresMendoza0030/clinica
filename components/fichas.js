@@ -103,7 +103,7 @@ const instructions = {
   ]
 };
 
-export function infoFor(r){
+export function infoFor(r, {withoutContrast=false}={}){
  const {name,code}=r;
  let [how,before,url]=instructions[code];
  let note='';
@@ -115,7 +115,7 @@ export function infoFor(r){
  if(code==='mamografia'&&name==='Tomosíntesis')url='https://www.radiologyinfo.org/es/info/tomosynthesis';
  if(code==='rm'||code==='tac')before=before.replace(' Confirme si su orden indica contraste.','').replace(' Confirme si su estudio lo requiere.','');
 
- if((code==='tac'||code==='rm')&&!/sin contraste|simple/i.test(name)){
+ if(!withoutContrast&&(code==='tac'||code==='rm')&&!/sin contraste|simple/i.test(name)){
   note='Si su orden indica contraste, la pauta general de la clínica es de 6 horas de ayuno y examen de creatinina. Confirme con el equipo si corresponde en su caso.';
  }
  if(code==='us'){

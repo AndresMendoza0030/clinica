@@ -85,8 +85,8 @@ export function catalogPage({code, title, lab=false, sections=[], preparationNot
     <title>${esc(title)} | Clínica Dr. Mendoza</title>
     <link rel="icon" href="/assets/visuals/favicon.webp" type="image/webp" />
     <link rel="stylesheet" href="/assets/fonts/v23/clinic-fonts.css">
-    <link rel="stylesheet" href="/assets/procedimientos/catalogo.css">
-    <script type="module" src="/assets/procedimientos/interfaz.js"></script>
+    <link rel="stylesheet" href="/assets/procedimientos/catalogo.css?v=2">
+    <script type="module" src="/assets/procedimientos/interfaz.js?v=2"></script>
   </head><body>
     ${Header(area)}
     <main id="catalogue">
@@ -102,7 +102,7 @@ export function catalogPage({code, title, lab=false, sections=[], preparationNot
       </figure></section>
       <section id="${sectionId}" class="paper">
         <div class="tools"><h2>${heading}<small>${items.length} ${lab?'exámenes':'estudios'}</small></h2>
-          <label class="searchbox" hidden>${icon('search')}<input id="query" type="search" placeholder="Nombre, zona o abreviatura" aria-label="Buscar en imágenes y laboratorio" aria-controls="inpage" maxlength="75" spellcheck="false" autocomplete="off"></label>
+          <label class="searchbox" hidden>${icon('search')}<input id="query" type="search" placeholder="Nombre, zona o abreviatura" aria-label="Buscar en imágenes y laboratorio" aria-controls="inpage" maxlength="400" spellcheck="false" autocomplete="off"></label>
         </div>
         <div id="inpage" class="found" hidden><p role="status"></p><div class="matches"></div></div>
         <div id="usual">${code?items.map(card).join('')+prep+groupedList(items,sections,code):categoriesFor(lab)}</div>

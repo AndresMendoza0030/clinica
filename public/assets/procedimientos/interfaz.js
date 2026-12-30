@@ -1,4 +1,4 @@
-import { find } from './buscar.js';
+import { find } from './buscar.js?v=2';
 import { pageFor } from './datos.js';
 
 // La búsqueda permanece en el navegador. Cada ficha tiene un enlace estable
@@ -38,13 +38,36 @@ function search() {
   status.textContent = '';
   exactMatch = false;
   if (!q) return;
-  const {list, soft} = find(q);
-  exactMatch = list.length===1 && !soft;
-  if (!list.length) {
-    status.textContent = 'No encontramos ese estudio. Pruebe con otra palabra o abreviatura.';
-    return;
+  const {groups} = find(q);
+  const multiple = groups.length>1;
+  const matched = groups.filter(g=>g.list.length);
+  exactMatch = !multiple && groups[0].list.length===1 && !groups[0].soft;
+  if (multiple) {
+    status.textContent = `Con coincidencias en el catálogo: ${matched.length} de ${groups.length}.`;
   }
-  status.textContent = (soft?'Coincidencias aproximadas · ':'')+list.length+(list.length===1?' estudio':' estudios');
+  for (const group of groups) {
+    if (multiple) {
+      const heading = document.createElement('h3');
+      heading.textContent = group.text;
+      matches.append(heading);
+    }
+    const detail = multiple ? document.createElement('p') : status;
+    if (multiple) matches.append(detail);
+    if (!group.list.length) {
+      detail.textContent = 'Sin coincidencias. Revise el nombre y los detalles de la orden.';
+      continue;
+    }
+    const count = group.list.length;
+    const side = {derecha:'derecho', izquierda:'izquierdo', bilateral:'ambos lados', unilateral:'un solo lado'}[group.side];
+    detail.textContent = (group.soft?'Coincidencias aproximadas · ':'')+count+(count===1?' estudio':' estudios')+
+      (side?' · '+(group.side==='derecha'||group.side==='izquierda'?'Lado indicado: ':'Según su orden: ')+side:'');
+    appendResults(group.list);
+  }
+}
+
+function appendResults(list) {
+  const container = document.createElement('div');
+  matches.append(container);
   const more = document.createElement('button');
   more.type='button';
   more.className='more';
@@ -53,10 +76,10 @@ function search() {
   function appendPage() {
     more.remove();
     const items=list.slice(start,start+18).map(row);
-    matches.append(...items);
+    container.append(...items);
     if (start) items[0]?.focus();
     start+=items.length;
-    if (start<list.length) matches.append(more);
+    if (start<list.length) container.append(more);
   }
   more.addEventListener('click',appendPage);
   appendPage();
@@ -86,8 +109,11 @@ input.addEventListener('keydown',e=>{
 });
 matches.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();reset();input.focus()}
-  if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus()}
-  if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling||input).focus()}
+  if(e.key==='ArrowUp' || e.key==='ArrowDown'){
+    e.preventDefault();
+    const options=[input,...matches.querySelectorAll('a.opt,button')];
+    options[options.indexOf(e.target)+(e.key==='ArrowUp'?-1:1)]?.focus();
+  }
 });
 matches.addEventListener('click',e=>{
   const link=e.target.closest('a.opt');

@@ -89,6 +89,12 @@ body:has(#assistant[open]){overflow:hidden}
 #assistant .av-me{align-self:flex-end;background:#192940;border-radius:17px 17px 4px 17px;color:white}
 #assistant .av-line a{display:flex;justify-content:space-between;margin-top:9px;padding:10px 12px;gap:5px;align-items:center;font-size:13px;font-weight:740;line-height:1.5;background:white;border:1px solid var(--av-rule);color:var(--av-wine);border-radius:11px}
 #assistant .av-line a:after{content:'→';font-size:16px}
+#assistant .av-line.av-sheets{width:100%;max-width:100%;padding:10px}
+#assistant .av-sheets>p{padding:0 4px}
+#assistant .av-sheet{margin-top:8px;background:white;border:1px solid var(--av-rule);border-radius:12px}
+#assistant .av-sheet a{margin:0;border:none;min-height:44px;font-size:14px;padding:9px 12px;gap:10px}
+#assistant .av-sheet a:after{content:'';flex:none;width:11px;height:11px;border-top:2px solid;border-right:2px solid;background:linear-gradient(135deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+#assistant .av-sheet p{padding:0 12px 12px;font-size:14px;line-height:1.5}
 #assistant #av-status:not(:empty){color:var(--av-muted);font-size:13px;padding-bottom:18px}
 @media(hover:hover){
  #virtual:hover .av-portrait{transform:scale(1.035) rotate(-2deg)}

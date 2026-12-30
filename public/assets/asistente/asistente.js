@@ -131,6 +131,8 @@ function setupAssistant(preview) {
   const inDemo = !!preview;
   const enabled = inDemo || dialog.dataset.available === 'true';
   const contexts = ['estudio','sede','preparacion'];
+  const sheetContext = /^fichas:[0-9a-z.,_-]{1,520}$/;
+  const sheetPath = /^\/(?:estudios-(?:rm|tac|rayosx|us|mamografia|especiales)|laboratorio-(?:quimica|hematologia|inmunologia|coprologia|bacteriologia|uroanalisis|pruebas-especiales|perfiles))\.html$/;
   let active, followUp;
   const clinicLink = {label:'Sedes y horarios', href:'/#sedes'};
   const offline = {text:'Por ahora no puedo conectarme. Intente de nuevo en unos minutos o consulte con nuestro equipo.',links:[clinicLink]};
@@ -143,6 +145,10 @@ function setupAssistant(preview) {
     if (u.origin === 'https://wa.me' && /^\/503(78205613|78195960|78448608)$/.test(u.pathname) && !u.hash) return u.href;
     if (u.origin !== base && u.origin !== 'https://clinicadrmendoza.com') return;
     if (u.pathname === '/' && /^#(sedes|sede-(matriz|farid|advanced))$/.test(u.hash)) return (inDemo?'':'/')+u.hash;
+    if (u.hash) {
+      if (sheetPath.test(u.pathname) && /^#ficha-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(u.hash)) return (inDemo?'#':'')+u.pathname+u.hash;
+      return;
+    }
     if (/^\/(estudios|laboratorio)(-[a-z-]+)?\.html$/.test(u.pathname)) return (inDemo?'#':'')+u.pathname;
   };
   const state = (toggle,open) => {
@@ -162,20 +168,54 @@ function setupAssistant(preview) {
   const voice=questionDictation(dialog,form,ask,send,fold,enabled&&!inDemo);
   for (const link of byId('av-shortcuts').querySelectorAll('a')) link.setAttribute('href',linkFor(link.getAttribute('href')));
   const fit = () => {ask.style.height='auto';ask.style.height=Math.min(102,ask.scrollHeight)+'px'};
-  function add(text, user, links) {
+  function makeLink(link) {
+    if (typeof link?.label !== 'string' || !link.label.trim()) return;
+    const href=linkFor(link.href);
+    if (!href) return;
+    const a=document.createElement('a');
+    a.href=href; a.textContent=link.label;
+    const sheet=href.includes('#ficha-');
+    if (sheet || href.startsWith('https://')) {
+      a.target='_blank';a.rel='noopener noreferrer';
+    }
+    if (sheet) {
+      a.title='Abrir ficha en una pestaña nueva';
+      a.setAttribute('aria-label',link.label+'. '+a.title);
+    }
+    return a;
+  }
+  function add(text, user, {links,cards,intro}={}) {
     const item=document.createElement('div');
     item.className = user?'av-line av-me':'av-line';
     item.setAttribute('aria-label',user?'Usted':'Asistente virtual');
     const p = document.createElement('p'); p.textContent=text;
     item.append(p);
     const used = new Set();
+    if (!user && Array.isArray(cards) && typeof intro==='string') {
+      for (const card of cards) {
+        const link=makeLink(card);
+        if (!link?.hash.includes('#ficha-') || typeof card.detail!=='string') continue;
+        // Dos variantes pueden compartir ficha. Conservar las dos descripciones.
+        used.add(link.href);
+        const sheet=document.createElement('div');
+        sheet.className='av-sheet';
+        sheet.append(link);
+        if (card.detail.trim()) {
+          const detail=document.createElement('p');
+          detail.textContent=card.detail;
+          sheet.append(detail);
+        }
+        item.append(sheet);
+      }
+      if (used.size) {
+        item.classList.add('av-sheets');
+        p.textContent=intro;
+      }
+    }
     for (const link of Array.isArray(links) ? links : []) {
-      if (typeof link?.label !== 'string') continue;
-      const href=linkFor(link.href);
-      if (!href || used.has(href)) continue;
-      used.add(href);
-      const a=document.createElement('a');a.href=href;a.textContent=link.label;
-      if (href.startsWith('https://')) {a.target='_blank';a.rel='noopener noreferrer'}
+      const a=makeLink(link);
+      if (!a || used.has(a.href)) continue;
+      used.add(a.href);
       item.append(a);
     }
     welcome.hidden=true; clear.hidden=false; log.append(item);
@@ -253,11 +293,13 @@ function setupAssistant(preview) {
       }
       if (active!==task || !dialog.open) return;
       if (typeof data?.text!=='string' || !data.text.trim()) throw new Error('Respuesta vacía');
-      if(contexts.includes(data.context))followUp={id:data.context,expires:Date.now()+300000};
+      if(contexts.includes(data.context) || (typeof data.context==='string' && sheetContext.test(data.context))) {
+        followUp={id:data.context,expires:Date.now()+300000};
+      }
       status.textContent='';
-      add(data.text,false,data.links);
+      add(data.text,false,data);
     } catch {
-      if(active===task && dialog.open){status.textContent='';add(offline.text,false,offline.links)}
+      if(active===task && dialog.open){status.textContent='';add(offline.text,false,offline)}
     } finally {
       clearTimeout(timer);
       if(active===task){active=null;send.disabled=false;voice?.busy(false);status.textContent=''}

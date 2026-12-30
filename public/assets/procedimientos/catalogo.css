@@ -123,3 +123,5 @@ body{margin:0;font:400 15px/1.5 var(--th-font);color:#142334;background:#f9f8f6;
 #catalogue .crumbs{color:#ebeff4}
 #catalogue .sheet .stamp{padding-right:32px}
 @media(max-width:760px){#catalogue .equipment{left:auto;right:auto}}
+#inpage .matches h3{font-size:16px;margin:20px 0 4px;overflow-wrap:anywhere}
+#inpage .matches p{margin:4px 0;font-size:14px;color:#525e70}

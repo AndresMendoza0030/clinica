@@ -100,3 +100,15 @@ assert.ok(consulted);
 assert.equal(faqAnswer.text, approved.text);
 assert.ok(faqAnswer.links.some(link => link.href === approved.href));
 console.log('PASS: branch comparisons, Advanced lab referrals, mixed intents and procedure FAQ selection.');
+const ordered=await ask('Me indicaron RM rodilla derecha y hemograma',unexpectedProvider);
+assert.deepEqual(ordered.links.map(x=>x.href),[
+  '/estudios-rm.html#ficha-resonancia-de-rodilla','/laboratorio-hematologia.html#ficha-hemograma-plaquetas'
+]);
+assert.match(ordered.links[0].label,/lado derecho/);
+const both=await ask('RX de tobillo derecho y RX de tobillo izquierdo',unexpectedProvider,'estudio');
+assert.equal(both.links.length,1);
+assert.match(both.links[0].label,/lado derecho y lado izquierdo/);
+for(const mixed of ['RM rodilla derecha y cuánto cuesta','hemograma y 180','tumores','glucosa alta']) {
+  const answer=await ask(mixed,()=>({kind:'handoff',id:'none'}));
+  assert.equal(answer.text,fallback,mixed);
+}
